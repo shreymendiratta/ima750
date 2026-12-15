@@ -329,27 +329,40 @@
       });
     });
 
+      // Background Audio Controller (Handles normal loads & Back/Forward browser buttons)
     (() => {
       const mapAudio = document.getElementById('map-bg-audio');
       const mapAudioBtn = document.getElementById('map-audio-toggle');
 
-      mapAudio.play().then(() => {
-        mapAudioBtn.textContent = 'Mute Sound';
-      }).catch(() => {
-        mapAudioBtn.textContent = 'Play Sound';
+      function updateAudioButton() {
+        mapAudioBtn.textContent = mapAudio.paused ? 'Play Sound' : 'Mute Sound';
+      }
+
+      function tryAutoplay() {
+        mapAudio.play()
+          .then(updateAudioButton)
+          .catch(updateAudioButton);
+      }
+
+      // Keep button label synced whenever audio plays or pauses
+      mapAudio.addEventListener('play', updateAudioButton);
+      mapAudio.addEventListener('pause', updateAudioButton);
+
+      // Fires on initial load AND when navigating back/forward via browser buttons
+      window.addEventListener('pageshow', () => {
+        tryAutoplay();
       });
 
       mapAudioBtn.addEventListener('click', (event) => {
         event.stopPropagation();
         if (mapAudio.paused) {
           mapAudio.play();
-          mapAudioBtn.textContent = 'Mute Sound';
         } else {
           mapAudio.pause();
-          mapAudioBtn.textContent = 'Play Sound';
         }
       });
     })();
+
   </script>
 
 </body>
