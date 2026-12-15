@@ -74,14 +74,39 @@
 
     h2 {
       font-size: clamp(1.75rem, 3.5vw, 2.4rem);
-      margin-top: 28px;
       margin-bottom: 12px;
     }
 
-    .story-body p {
+    /* Shared Card Style for Video & Text Sections */
+    .content-card {
+      width: 100%;
+      padding: 16px;
+      margin-bottom: 28px;
+      background-color: #03522b;
+      border: 2px solid #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .content-card video {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .text-card {
+      padding: 24px 28px;
+    }
+
+    .text-card p {
       font-size: 18px;
-      margin-bottom: 20px;
       color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 16px;
+    }
+
+    .text-card p:last-child {
+      margin-bottom: 0;
     }
 
     .page-footer {
@@ -101,7 +126,9 @@
         padding-left: 18px;
         padding-right: 18px;
       }
-      .story-body p { font-size: 16px; }
+      .content-card { padding: 12px; }
+      .text-card { padding: 18px 20px; }
+      .text-card p { font-size: 16px; }
     }
   </style>
 </head>
@@ -117,9 +144,22 @@
       <h1>About the Project</h1>
     </header>
 
-    <section class="story-body">
+    <!-- First Text Section -->
+    <section class="content-card text-card">
       <p>
-        Write your project statement, artist bio, and credits here.
+        Write your first project text section here—such as the concept, neighborhood context, or overview of Fruiting Bodies.
+      </p>
+    </section>
+
+    <!-- Looping Video Section -->
+    <div class="content-card">
+      <video src="img/zinewalkthrough.mp4" autoplay loop muted playsinline></video>
+    </div>
+
+    <!-- Second Text Section -->
+    <section class="content-card text-card">
+      <p>
+        Write your second text section here—such as notes on the zine, collaborators, or project credits.
       </p>
     </section>
   </main>
