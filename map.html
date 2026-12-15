@@ -200,7 +200,7 @@
         
         <image href="img/map.png" width="1000" height="750" />
 
-        <!-- Animated Green Footsteps (10-second walk along your 4-segment path) -->
+                <!-- Animated Green Footsteps (10-second walk along your 4-segment path) -->
         <g class="walking-route" aria-hidden="true">
           <defs>
             <mask id="footstep-reveal-mask">
@@ -216,16 +216,18 @@
           </defs>
 
           <g mask="url(#footstep-reveal-mask)">
+            <!-- Left Footprints (offset diagonally so they stay separate on all 4 segments) -->
             <path d="M 806 147 L 743 227 L 680 179 L 416 523 L 349 470"
-                  transform="translate(-3.5, -2.5)"
+                  transform="translate(-1.5, 3.8)"
                   fill="none"
                   stroke="#046937"
                   stroke-width="4.5"
                   stroke-linecap="round"
                   stroke-dasharray="5 17" />
 
+            <!-- Right Footprints (offset opposite & staggered halfway) -->
             <path d="M 806 147 L 743 227 L 680 179 L 416 523 L 349 470"
-                  transform="translate(3.5, 2.5)"
+                  transform="translate(1.5, -3.8)"
                   fill="none"
                   stroke="#046937"
                   stroke-width="4.5"
