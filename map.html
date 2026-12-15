@@ -61,6 +61,32 @@
       display: block;
     }
 
+    /* Animated Walking Path along the pink line */
+    #walk-path {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: drawWalk 8s linear infinite;
+    }
+
+    @keyframes drawWalk {
+      0% {
+        stroke-dashoffset: 100;
+        opacity: 1;
+      }
+      80% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      92% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+      }
+      100% {
+        stroke-dashoffset: 100;
+        opacity: 0;
+      }
+    }
+
     /* Clickable hotspot styling */
     .hotspot {
       fill: transparent;
@@ -129,7 +155,8 @@
       background-color: #03522b;
       transform: scale(1.03);
     }
-        /* Floating Home Button */
+
+    /* Floating Home Button */
     .home-btn {
       position: fixed;
       bottom: 24px;
@@ -165,7 +192,7 @@
     <source src="img/mapaudio.m4a" type="audio/mp4">
   </audio>
   <button id="map-audio-toggle" class="audio-btn">Play Sound</button>
-    <a href="index.html" class="home-btn">IMA 750 Home</a>
+  <a href="index.html" class="home-btn">IMA 750 Home</a>
 
   <div class="page-layout">
     <!-- Left Border Video -->
@@ -178,6 +205,25 @@
       <svg viewBox="0 0 1000 750" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Fruiting Bodies Interactive Neighborhood Map">
         
         <image href="img/map.png" width="1000" height="750" />
+
+        <!-- Animated Walking Path tracing the pink route -->
+        <g class="walking-route" aria-hidden="true">
+          <path id="walk-path"
+                d="M 796 151 L 763 130 L 681 224 L 667 215 L 336 623 L 407 681"
+                fill="none"
+                stroke="#046937"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                pathLength="100" />
+
+          <!-- Moving marker dot along the path -->
+          <circle r="7" fill="#046937" stroke="#ffffff" stroke-width="2.5">
+            <animateMotion dur="8s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.8;1" calcMode="linear">
+              <mpath href="#walk-path" />
+            </animateMotion>
+          </circle>
+        </g>
 
         <!-- 1. Top-Right (Gandharv) -->
         <a href="Gandharv.html" data-name="Gandharv" aria-label="Gandharv">
