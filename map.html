@@ -64,7 +64,7 @@
     /* Clickable hotspot styling */
     .hotspot {
       fill: transparent;
-      stroke: #d92b2b
+      stroke: transparent;
       stroke-width: 3;
       cursor: pointer;
       transition: fill 0.2s ease, stroke 0.2s ease;
@@ -105,12 +105,42 @@
     #cursor-tooltip.visible {
       opacity: 1;
     }
+
+    /* Floating Audio Toggle Button */
+    .audio-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 900;
+      padding: 8px 16px;
+      background-color: #046937;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 30px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .audio-btn:hover {
+      background-color: #03522b;
+      transform: scale(1.03);
+    }
   </style>
 </head>
 <body>
 
   <!-- Floating tooltip element -->
   <div id="cursor-tooltip" aria-hidden="true"></div>
+
+  <!-- Background Audio & Toggle Button -->
+  <audio id="map-bg-audio" loop>
+    <source src="img/mapaudio.m4a" type="audio/mp4">
+  </audio>
+  <button id="map-audio-toggle" class="audio-btn">Play Sound</button>
 
   <div class="page-layout">
     <!-- Left Border Video -->
@@ -217,6 +247,29 @@
         tooltip.classList.remove('visible');
       });
     });
+
+    // Background Audio Controller
+    (() => {
+      const mapAudio = document.getElementById('map-bg-audio');
+      const mapAudioBtn = document.getElementById('map-audio-toggle');
+
+      mapAudio.play().then(() => {
+        mapAudioBtn.textContent = 'Mute Sound';
+      }).catch(() => {
+        mapAudioBtn.textContent = 'Play Sound';
+      });
+
+      mapAudioBtn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        if (mapAudio.paused) {
+          mapAudio.play();
+          mapAudioBtn.textContent = 'Mute Sound';
+        } else {
+          mapAudio.pause();
+          mapAudioBtn.textContent = 'Play Sound';
+        }
+      });
+    })();
   </script>
 
 </body>
