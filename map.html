@@ -61,23 +61,23 @@
       display: block;
     }
 
-    /* Animated Walking Path along the pink line */
-    #walk-path {
+       /* 10-second walking footsteps reveal animation */
+    #walk-mask {
       stroke-dasharray: 100;
       stroke-dashoffset: 100;
-      animation: drawWalk 8s linear infinite;
+      animation: drawFootsteps 12s linear infinite; /* 10s walk + 2s pause/fade */
     }
 
-    @keyframes drawWalk {
+    @keyframes drawFootsteps {
       0% {
         stroke-dashoffset: 100;
         opacity: 1;
       }
-      80% {
+      83.33% { /* 10 seconds out of 12s = 83.33% */
         stroke-dashoffset: 0;
         opacity: 1;
       }
-      92% {
+      94% {
         stroke-dashoffset: 0;
         opacity: 0;
       }
@@ -86,6 +86,7 @@
         opacity: 0;
       }
     }
+
 
     /* Clickable hotspot styling */
     .hotspot {
@@ -206,24 +207,45 @@
         
         <image href="img/map.png" width="1000" height="750" />
 
-        <!-- Animated Walking Path tracing the pink route -->
+               <!-- Animated Green Footsteps along the yellow route (10-second walk) -->
         <g class="walking-route" aria-hidden="true">
-          <path id="walk-path"
-                d="M 796 151 L 763 130 L 681 224 L 667 215 L 336 623 L 407 681"
-                fill="none"
-                stroke="#046937"
-                stroke-width="6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                pathLength="100" />
+          <defs>
+            <!-- Animated reveal mask that uncovers footsteps over 10s -->
+            <mask id="footstep-reveal-mask">
+              <path id="walk-mask"
+                    d="M 733 297 L 763 258 L 682 200 L 353 623 L 394 655 L 381 671"
+                    fill="none"
+                    stroke="#ffffff"
+                    stroke-width="24"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    pathLength="100" />
+            </mask>
+          </defs>
 
-          <!-- Moving marker dot along the path -->
-          <circle r="7" fill="#046937" stroke="#ffffff" stroke-width="2.5">
-            <animateMotion dur="8s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.8;1" calcMode="linear">
-              <mpath href="#walk-path" />
-            </animateMotion>
-          </circle>
+          <!-- Masked Footsteps Group -->
+          <g mask="url(#footstep-reveal-mask)">
+            <!-- Left Footprints (offset slightly left of center) -->
+            <path d="M 733 297 L 763 258 L 682 200 L 353 623 L 394 655 L 381 671"
+                  transform="translate(-3.5, -2.5)"
+                  fill="none"
+                  stroke="#046937"
+                  stroke-width="4.5"
+                  stroke-linecap="round"
+                  stroke-dasharray="5 17" />
+
+            <!-- Right Footprints (offset slightly right & staggered halfway) -->
+            <path d="M 733 297 L 763 258 L 682 200 L 353 623 L 394 655 L 381 671"
+                  transform="translate(3.5, 2.5)"
+                  fill="none"
+                  stroke="#046937"
+                  stroke-width="4.5"
+                  stroke-linecap="round"
+                  stroke-dasharray="5 17"
+                  stroke-dashoffset="11" />
+          </g>
         </g>
+
 
         <!-- 1. Top-Right (Gandharv) -->
         <a href="Gandharv.html" data-name="Gandharv" aria-label="Gandharv">
