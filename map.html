@@ -113,9 +113,9 @@
   <div id="cursor-tooltip" aria-hidden="true"></div>
 
   <div class="page-layout">
-    <!-- Left Border Video (Plays Forward) -->
+    <!-- Left Border Video -->
     <aside class="side-video" aria-hidden="true">
-      <video src="img/mapvideo.mp4" autoplay loop muted playsinline></video>
+      <video src="img/vertical1.mp4" autoplay loop muted playsinline></video>
     </aside>
 
     <!-- Center Interactive Map -->
@@ -177,14 +177,14 @@
       </svg>
     </main>
 
-    <!-- Right Border Video (Plays in Reverse Loop) -->
+    <!-- Right Border Video -->
     <aside class="side-video" aria-hidden="true">
-      <video id="reverse-video" src="img/mapvideo.mp4" muted playsinline preload="auto"></video>
+      <video src="img/vertical2.mp4" autoplay loop muted playsinline></video>
     </aside>
   </div>
 
   <script>
-    // 1. Floating Cursor Tooltip
+    // Floating Cursor Tooltip
     const tooltip = document.getElementById('cursor-tooltip');
     const hotspots = document.querySelectorAll('svg a[data-name]');
 
@@ -216,31 +216,6 @@
       link.addEventListener('mouseleave', () => {
         tooltip.classList.remove('visible');
       });
-    });
-
-    // 2. Smooth Reverse Playback for Right-Side Video
-    const reverseVideo = document.getElementById('reverse-video');
-    let lastTimestamp = null;
-
-    function stepReverse(timestamp) {
-      if (reverseVideo.readyState >= 2 && reverseVideo.duration) {
-        if (lastTimestamp !== null) {
-          const deltaSeconds = (timestamp - lastTimestamp) / 1000;
-          let nextTime = reverseVideo.currentTime - deltaSeconds;
-
-          if (nextTime <= 0.05) {
-            nextTime = reverseVideo.duration - 0.05;
-          }
-          reverseVideo.currentTime = nextTime;
-        }
-      }
-      lastTimestamp = timestamp;
-      requestAnimationFrame(stepReverse);
-    }
-
-    reverseVideo.addEventListener('loadedmetadata', () => {
-      reverseVideo.currentTime = reverseVideo.duration - 0.05;
-      requestAnimationFrame(stepReverse);
     });
   </script>
 
