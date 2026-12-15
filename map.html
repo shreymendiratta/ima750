@@ -15,11 +15,10 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #046937; /* Fallback color while videos load */
+      background-color: #046937;
       font-family: system-ui, -apple-system, sans-serif;
     }
 
-    /* Full-screen 3-column layout: Left Video | Center 4:3 Map | Right Video */
     .page-layout {
       width: 100vw;
       height: 100vh;
@@ -43,7 +42,6 @@
       display: block;
     }
 
-    /* Locks the map container to its exact 4:3 aspect ratio */
     .map-container {
       height: 100vh;
       width: calc(100vh * (4 / 3));
@@ -61,11 +59,11 @@
       display: block;
     }
 
-       /* 10-second walking footsteps reveal animation */
+    /* 10-second walking footsteps reveal animation */
     #walk-mask {
       stroke-dasharray: 100;
       stroke-dashoffset: 100;
-      animation: drawFootsteps 12s linear infinite; /* 10s walk + 2s pause/fade */
+      animation: drawFootsteps 12s linear infinite;
     }
 
     @keyframes drawFootsteps {
@@ -73,7 +71,7 @@
         stroke-dashoffset: 100;
         opacity: 1;
       }
-      83.33% { /* 10 seconds out of 12s = 83.33% */
+      83.33% {
         stroke-dashoffset: 0;
         opacity: 1;
       }
@@ -86,7 +84,6 @@
         opacity: 0;
       }
     }
-
 
     /* Clickable hotspot styling */
     .hotspot {
@@ -185,10 +182,8 @@
 </head>
 <body>
 
-  <!-- Floating tooltip element -->
   <div id="cursor-tooltip" aria-hidden="true"></div>
 
-  <!-- Background Audio & Toggle Button -->
   <audio id="map-bg-audio" loop>
     <source src="img/mapaudio.m4a" type="audio/mp4">
   </audio>
@@ -196,24 +191,21 @@
   <a href="index.html" class="home-btn">IMA 750 Home</a>
 
   <div class="page-layout">
-    <!-- Left Border Video -->
     <aside class="side-video" aria-hidden="true">
       <video src="img/vertical1.mp4" autoplay loop muted playsinline></video>
     </aside>
 
-    <!-- Center Interactive Map -->
     <main class="map-container">
       <svg viewBox="0 0 1000 750" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Fruiting Bodies Interactive Neighborhood Map">
         
         <image href="img/map.png" width="1000" height="750" />
 
-               <!-- Animated Green Footsteps along the yellow route (10-second walk) -->
+        <!-- Animated Green Footsteps (10-second walk along your 4-segment path) -->
         <g class="walking-route" aria-hidden="true">
           <defs>
-            <!-- Animated reveal mask that uncovers footsteps over 10s -->
             <mask id="footstep-reveal-mask">
               <path id="walk-mask"
-                    d="M 733 297 L 763 258 L 682 200 L 353 623 L 394 655 L 381 671"
+                    d="M 806 147 L 743 227 L 680 179 L 416 523 L 349 470"
                     fill="none"
                     stroke="#ffffff"
                     stroke-width="24"
@@ -223,10 +215,8 @@
             </mask>
           </defs>
 
-          <!-- Masked Footsteps Group -->
           <g mask="url(#footstep-reveal-mask)">
-            <!-- Left Footprints (offset slightly left of center) -->
-            <path d="M 733 297 L 763 258 L 682 200 L 353 623 L 394 655 L 381 671"
+            <path d="M 806 147 L 743 227 L 680 179 L 416 523 L 349 470"
                   transform="translate(-3.5, -2.5)"
                   fill="none"
                   stroke="#046937"
@@ -234,8 +224,7 @@
                   stroke-linecap="round"
                   stroke-dasharray="5 17" />
 
-            <!-- Right Footprints (offset slightly right & staggered halfway) -->
-            <path d="M 733 297 L 763 258 L 682 200 L 353 623 L 394 655 L 381 671"
+            <path d="M 806 147 L 743 227 L 680 179 L 416 523 L 349 470"
                   transform="translate(3.5, 2.5)"
                   fill="none"
                   stroke="#046937"
@@ -245,7 +234,6 @@
                   stroke-dashoffset="11" />
           </g>
         </g>
-
 
         <!-- 1. Top-Right (Gandharv) -->
         <a href="Gandharv.html" data-name="Gandharv" aria-label="Gandharv">
@@ -300,14 +288,12 @@
       </svg>
     </main>
 
-    <!-- Right Border Video -->
     <aside class="side-video" aria-hidden="true">
       <video src="img/vertical2.mp4" autoplay loop muted playsinline></video>
     </aside>
   </div>
 
   <script>
-    // Floating Cursor Tooltip
     const tooltip = document.getElementById('cursor-tooltip');
     const hotspots = document.querySelectorAll('svg a[data-name]');
 
@@ -341,7 +327,6 @@
       });
     });
 
-    // Background Audio Controller
     (() => {
       const mapAudio = document.getElementById('map-bg-audio');
       const mapAudioBtn = document.getElementById('map-audio-toggle');
@@ -365,22 +350,5 @@
     })();
   </script>
 
-
-  <script>
-  const points = [];
-  document.querySelector('svg').addEventListener('click', (e) => {
-    e.preventDefault(); // Prevents opening links while you click points
-    const svg = e.currentTarget;
-    const pt = svg.createSVGPoint();
-    pt.x = e.clientX;
-    pt.y = e.clientY;
-    const svgP = pt.matrixTransform(svg.getScreenCTM().inverse());
-    points.push(`${Math.round(svgP.x)} ${Math.round(svgP.y)}`);
-    console.clear();
-    console.log('Copy this path:', `M ${points.join(' L ')}`);
-  });
-</script>
-
-  
 </body>
 </html>
