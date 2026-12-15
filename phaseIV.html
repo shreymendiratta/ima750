@@ -103,16 +103,27 @@
 
   <button id="audio-toggle" class="audio-btn">Play Sound</button>  <a href="index.html" class="home-btn">IMA 750 Home</a>
 
-  <script>
+   <script>
     const audio = document.getElementById('bg-audio');
     const toggleBtn = document.getElementById('audio-toggle');
 
-    // Attempt to autoplay immediately (works if browser permissions allow)
-    audio.play().then(() => {
-      toggleBtn.textContent = 'Mute Sound';
-    }).catch(() => {
-      // Browser blocked autoplay until user clicks
-      toggleBtn.textContent = 'Play Sound';
+    function updateAudioButton() {
+      toggleBtn.textContent = audio.paused ? 'Play Sound' : 'Mute Sound';
+    }
+
+    function tryAutoplay() {
+      audio.play()
+        .then(updateAudioButton)
+        .catch(updateAudioButton);
+    }
+
+    // Keep button label synced with actual playback state
+    audio.addEventListener('play', updateAudioButton);
+    audio.addEventListener('pause', updateAudioButton);
+
+    // Fires on initial load AND when navigating back/forward via browser buttons
+    window.addEventListener('pageshow', () => {
+      tryAutoplay();
     });
 
     // Toggle play/pause when clicking the button
@@ -120,13 +131,12 @@
       event.stopPropagation(); // Prevents triggering the map.html link
       if (audio.paused) {
         audio.play();
-        toggleBtn.textContent = 'Mute Sound';
       } else {
         audio.pause();
-        toggleBtn.textContent = 'Play Sound';
       }
     });
   </script>
+
 
 </body>
 </html>
