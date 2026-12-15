@@ -365,5 +365,22 @@
     })();
   </script>
 
+
+  <script>
+  const points = [];
+  document.querySelector('svg').addEventListener('click', (e) => {
+    e.preventDefault(); // Prevents opening links while you click points
+    const svg = e.currentTarget;
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX;
+    pt.y = e.clientY;
+    const svgP = pt.matrixTransform(svg.getScreenCTM().inverse());
+    points.push(`${Math.round(svgP.x)} ${Math.round(svgP.y)}`);
+    console.clear();
+    console.log('Copy this path:', `M ${points.join(' L ')}`);
+  });
+</script>
+
+  
 </body>
 </html>
