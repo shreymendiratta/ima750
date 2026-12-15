@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex — Fruiting Bodies</title>
+  <style>
+    @font-face {
+      font-family: 'Trattatello';
+      src: url('fonts/Trattatello.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #046937;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Trattatello', Georgia, serif;
+      font-weight: normal;
+      line-height: 1.15;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 28px;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .nav-btn {
+      display: inline-block;
+      padding: 8px 18px;
+      background-color: #046937;
+      color: #ffffff;
+      text-decoration: none;
+      border: 2px solid #ffffff;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: #ffffff;
+      color: #046937;
+      transform: scale(1.03);
+    }
+
+    .content-wrapper {
+      flex: 1;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 28px 60px;
+    }
+
+    header { margin-bottom: 28px; }
+
+    .eyebrow {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      opacity: 0.85;
+      margin-bottom: 6px;
+    }
+
+    h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); }
+
+    h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+      margin-top: 28px;
+      margin-bottom: 12px;
+    }
+
+    .story-body p {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .page-footer {
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 28px 48px;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .top-nav, .content-wrapper, .page-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+      .story-body p { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a href="map.html" class="nav-btn">&larr; Back to Map</a>
+    <a href="index.html" class="nav-btn">Home</a>
+  </nav>
+
+  <main class="content-wrapper">
+    <header>
+      <p class="eyebrow">Fruiting Bodies</p>
+      <h1>Alex</h1>
+    </header>
+
+    <section class="story-body">
+      <p>
+        Write your story or interview notes for Alex here.
+      </p>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <a href="Raine.html" class="nav-btn">&larr; Raine</a>
+    <a href="map.html" class="nav-btn">Map</a>
+    <a href="Carter.html" class="nav-btn">Carter &rarr;</a>
+  </footer>
+
+</body>
+</html>
