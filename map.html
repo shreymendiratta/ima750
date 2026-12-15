@@ -14,14 +14,42 @@
     html, body {
       width: 100%;
       height: 100%;
-      overflow: hidden; /* Prevents scrollbars */
-      background-color: #046937; /* Deep green side margins */
+      overflow: hidden;
+      background-color: #046937; /* Fallback color while videos load */
       font-family: system-ui, -apple-system, sans-serif;
     }
 
-    .map-container {
+    /* Full-screen 3-column layout: Left Video | Center 4:3 Map | Right Video */
+    .page-layout {
       width: 100vw;
       height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .side-video {
+      flex: 1;
+      height: 100%;
+      min-width: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .side-video video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Locks the map container to its exact 4:3 aspect ratio */
+    .map-container {
+      height: 100vh;
+      width: calc(100vh * (4 / 3));
+      max-width: 100vw;
+      max-height: calc(100vw * (3 / 4));
+      flex-shrink: 0;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -30,8 +58,6 @@
     svg {
       width: 100%;
       height: 100%;
-      max-width: 100vw;
-      max-height: 100vh;
       display: block;
     }
 
@@ -44,89 +70,179 @@
       transition: fill 0.2s ease, stroke 0.2s ease;
     }
 
-    /* Subtle highlight on hover or keyboard focus */
     a:hover .hotspot,
     a:focus .hotspot {
       fill: rgba(255, 255, 255, 0.18);
-      stroke: #d92b2b; /* Matches the red map pins */
+      stroke: #d92b2b;
     }
 
     a:focus {
       outline: none;
     }
+
+    /* Floating cursor label */
+    #cursor-tooltip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: #046937;
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 2px solid #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(14px, 14px);
+      transition: opacity 0.15s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      z-index: 1000;
+      white-space: nowrap;
+    }
+
+    #cursor-tooltip.visible {
+      opacity: 1;
+    }
   </style>
 </head>
 <body>
 
-  <main class="map-container">
-    <!-- Fits entire 4:3 map inside any desktop or mobile viewport -->
-    <svg viewBox="0 0 1000 750" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Fruiting Bodies Interactive Neighborhood Map">
-      
-      <!-- Verified path: map.png inside the img folder -->
-      <image href="img/map.png" width="1000" height="750" />
+  <!-- Floating tooltip element -->
+  <div id="cursor-tooltip" aria-hidden="true"></div>
 
-      <!-- 1. Top-Right (Gandharv) — Nudged down 5 units -->
-      <a href="Gandharv.html" aria-label="Gandharv">
-        <title>Gandharv</title>
-        <rect class="hotspot" x="837" y="21" width="145" height="93" />
-      </a>
+  <div class="page-layout">
+    <!-- Left Border Video (Plays Forward) -->
+    <aside class="side-video" aria-hidden="true">
+      <video src="img/mapvideo.mp4" autoplay loop muted playsinline></video>
+    </aside>
 
-      <!-- 2. Upper-Left (Loni) — Nudged up 6 units -->
-      <a href="Loni.html" aria-label="Loni">
-        <title>Loni</title>
-        <rect class="hotspot" x="67" y="238" width="145" height="93" />
-      </a>
+    <!-- Center Interactive Map -->
+    <main class="map-container">
+      <svg viewBox="0 0 1000 750" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Fruiting Bodies Interactive Neighborhood Map">
+        
+        <image href="img/map.png" width="1000" height="750" />
 
-      <!-- 3. Upper-Center (Hans) — Aligned -->
-      <a href="Hans.html" aria-label="Hans">
-        <title>Hans</title>
-        <rect class="hotspot" x="295" y="213" width="145" height="93" />
-      </a>
+        <!-- 1. Top-Right (Gandharv) -->
+        <a href="Gandharv.html" data-name="Gandharv" aria-label="Gandharv">
+          <rect class="hotspot" x="837" y="21" width="145" height="93" />
+        </a>
 
-      <!-- 4. Center-Right (Sapna) — Aligned -->
-      <a href="Sapna.html" aria-label="Sapna">
-        <title>Sapna</title>
-        <rect class="hotspot" x="627" y="255" width="145" height="93" />
-      </a>
+        <!-- 2. Upper-Left (Loni) -->
+        <a href="Loni.html" data-name="Loni" aria-label="Loni">
+          <rect class="hotspot" x="67" y="238" width="145" height="93" />
+        </a>
 
-      <!-- 5. Far-Right Middle (Mark) — Nudged up 8 units -->
-      <a href="Mark.html" aria-label="Mark">
-        <title>Mark</title>
-        <rect class="hotspot" x="848" y="206" width="145" height="93" />
-      </a>
+        <!-- 3. Upper-Center (Hans) -->
+        <a href="Hans.html" data-name="Hans" aria-label="Hans">
+          <rect class="hotspot" x="301" y="213" width="139" height="93" />
+        </a>
 
-      <!-- 6. Middle-Left (Sonora) — Nudged down 4 units -->
-      <a href="Sonora.html" aria-label="Sonora">
-        <title>Sonora</title>
-        <rect class="hotspot" x="36" y="451" width="145" height="93" />
-      </a>
+        <!-- 4. Center-Right (Sapna) -->
+        <a href="Sapna.html" data-name="Sapna" aria-label="Sapna">
+          <rect class="hotspot" x="627" y="260" width="145" height="93" />
+        </a>
 
-      <!-- 7. Lower-Right Middle (Raine) — Nudged down 5 units -->
-      <a href="Raine.html" aria-label="Raine">
-        <title>Raine</title>
-        <rect class="hotspot" x="672" y="436" width="145" height="93" />
-      </a>
+        <!-- 5. Far-Right Middle (Mark) -->
+        <a href="Mark.html" data-name="Mark" aria-label="Mark">
+          <rect class="hotspot" x="848" y="206" width="145" height="93" />
+        </a>
 
-      <!-- 8. Bottom-Left (Alex) — Aligned -->
-      <a href="Alex.html" aria-label="Alex">
-        <title>Alex</title>
-        <rect class="hotspot" x="66" y="573" width="93" height="145" />
-      </a>
+        <!-- 6. Middle-Left (Sonora) -->
+        <a href="Sonora.html" data-name="Sonora" aria-label="Sonora">
+          <rect class="hotspot" x="36" y="451" width="145" height="93" />
+        </a>
 
-      <!-- 9. Bottom-Center-Left (Carter) — Nudged down 2 units -->
-      <a href="Carter.html" aria-label="Carter">
-        <title>Carter</title>
-        <rect class="hotspot" x="214" y="631" width="145" height="93" />
-      </a>
+        <!-- 7. Lower-Right Middle (Raine) -->
+        <a href="Raine.html" data-name="Raine" aria-label="Raine">
+          <rect class="hotspot" x="672" y="436" width="145" height="93" />
+        </a>
 
-      <!-- 10. Bottom-Right (Shrey) — Nudged down 2 units -->
-      <a href="Shrey.html" aria-label="Shrey">
-        <title>Shrey</title>
-        <rect class="hotspot" x="724" y="594" width="145" height="93" />
-      </a>
+        <!-- 8. Bottom-Left (Alex) -->
+        <a href="Alex.html" data-name="Alex" aria-label="Alex">
+          <rect class="hotspot" x="66" y="573" width="93" height="136" />
+        </a>
 
-    </svg>
-  </main>
+        <!-- 9. Bottom-Center-Left (Carter) -->
+        <a href="Carter.html" data-name="Carter" aria-label="Carter">
+          <rect class="hotspot" x="214" y="631" width="145" height="93" />
+        </a>
+
+        <!-- 10. Bottom-Right (Shrey) -->
+        <a href="Shrey.html" data-name="Shrey" aria-label="Shrey">
+          <rect class="hotspot" x="724" y="594" width="145" height="93" />
+        </a>
+
+      </svg>
+    </main>
+
+    <!-- Right Border Video (Plays in Reverse Loop) -->
+    <aside class="side-video" aria-hidden="true">
+      <video id="reverse-video" src="img/mapvideo.mp4" muted playsinline preload="auto"></video>
+    </aside>
+  </div>
+
+  <script>
+    // 1. Floating Cursor Tooltip
+    const tooltip = document.getElementById('cursor-tooltip');
+    const hotspots = document.querySelectorAll('svg a[data-name]');
+
+    hotspots.forEach(link => {
+      link.addEventListener('mouseenter', () => {
+        tooltip.textContent = link.getAttribute('data-name');
+        tooltip.classList.add('visible');
+      });
+
+      link.addEventListener('mousemove', (e) => {
+        const offsetX = 14;
+        const offsetY = 14;
+        const tooltipWidth = tooltip.offsetWidth;
+        const tooltipHeight = tooltip.offsetHeight;
+
+        let x = e.clientX + offsetX;
+        let y = e.clientY + offsetY;
+
+        if (x + tooltipWidth > window.innerWidth - 10) {
+          x = e.clientX - tooltipWidth - offsetX;
+        }
+        if (y + tooltipHeight > window.innerHeight - 10) {
+          y = e.clientY - tooltipHeight - offsetY;
+        }
+
+        tooltip.style.transform = `translate(${x}px, ${y}px)`;
+      });
+
+      link.addEventListener('mouseleave', () => {
+        tooltip.classList.remove('visible');
+      });
+    });
+
+    // 2. Smooth Reverse Playback for Right-Side Video
+    const reverseVideo = document.getElementById('reverse-video');
+    let lastTimestamp = null;
+
+    function stepReverse(timestamp) {
+      if (reverseVideo.readyState >= 2 && reverseVideo.duration) {
+        if (lastTimestamp !== null) {
+          const deltaSeconds = (timestamp - lastTimestamp) / 1000;
+          let nextTime = reverseVideo.currentTime - deltaSeconds;
+
+          if (nextTime <= 0.05) {
+            nextTime = reverseVideo.duration - 0.05;
+          }
+          reverseVideo.currentTime = nextTime;
+        }
+      }
+      lastTimestamp = timestamp;
+      requestAnimationFrame(stepReverse);
+    }
+
+    reverseVideo.addEventListener('loadedmetadata', () => {
+      reverseVideo.currentTime = reverseVideo.duration - 0.05;
+      requestAnimationFrame(stepReverse);
+    });
+  </script>
 
 </body>
 </html>
