@@ -46,6 +46,25 @@
       width: 80%;       /* Keeps the logo responsive on mobile screens */
       height: auto;
     }
+
+     .audio-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 10; /* Keeps the button above the full-page link */
+      padding: 10px 18px;
+      background: rgba(0, 0, 0, 0.65);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 30px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .audio-btn:hover {
+      background: rgba(0, 0, 0, 0.85);
+    }
   </style>
 </head>
 <body>
@@ -58,6 +77,37 @@
  <a href="map.html" class="full-page-link" aria-label="Enter map">
     <img src="img/logo.png" alt="Logo" class="logo">
   </a>
+
+  <audio id="bg-audio" loop>
+    <source src="img/homepage.m4a" type="audio/mp4">
+  </audio>
+
+  <button id="audio-toggle" class="audio-btn">Play Sound</button>
+
+  <script>
+    const audio = document.getElementById('bg-audio');
+    const toggleBtn = document.getElementById('audio-toggle');
+
+    // Attempt to autoplay immediately (works if browser permissions allow)
+    audio.play().then(() => {
+      toggleBtn.textContent = 'Mute Sound';
+    }).catch(() => {
+      // Browser blocked autoplay until user clicks
+      toggleBtn.textContent = 'Play Sound';
+    });
+
+    // Toggle play/pause when clicking the button
+    toggleBtn.addEventListener('click', (event) => {
+      event.stopPropagation(); // Prevents triggering the map.html link
+      if (audio.paused) {
+        audio.play();
+        toggleBtn.textContent = 'Mute Sound';
+      } else {
+        audio.pause();
+        toggleBtn.textContent = 'Play Sound';
+      }
+    });
+  </script>
 
 </body>
 </html>
