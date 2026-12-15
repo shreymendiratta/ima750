@@ -200,7 +200,7 @@
         
         <image href="img/map.png" width="1000" height="750" />
 
-                <!-- Animated Green Footsteps (10-second walk along your 4-segment path) -->
+                      <!-- Animated Green Footsteps (10-second walk with equal width on all 4 turns) -->
         <g class="walking-route" aria-hidden="true">
           <defs>
             <mask id="footstep-reveal-mask">
@@ -208,34 +208,35 @@
                     d="M 806 147 L 743 227 L 680 179 L 416 523 L 349 470"
                     fill="none"
                     stroke="#ffffff"
-                    stroke-width="24"
+                    stroke-width="28"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     pathLength="100" />
             </mask>
           </defs>
 
-          <g mask="url(#footstep-reveal-mask)">
-            <!-- Left Footprints (offset diagonally so they stay separate on all 4 segments) -->
-            <path d="M 806 147 L 743 227 L 680 179 L 416 523 L 349 470"
-                  transform="translate(-1.5, 3.8)"
-                  fill="none"
-                  stroke="#046937"
-                  stroke-width="4.5"
-                  stroke-linecap="round"
-                  stroke-dasharray="5 17" />
+          <g mask="url(#footstep-reveal-mask)"
+             fill="none"
+             stroke="#046937"
+             stroke-width="4.5"
+             stroke-linecap="round"
+             stroke-dasharray="5 17">
 
-            <!-- Right Footprints (offset opposite & staggered halfway) -->
-            <path d="M 806 147 L 743 227 L 680 179 L 416 523 L 349 470"
-                  transform="translate(1.5, -3.8)"
-                  fill="none"
-                  stroke="#046937"
-                  stroke-width="4.5"
-                  stroke-linecap="round"
-                  stroke-dasharray="5 17"
-                  stroke-dashoffset="11" />
+            <!-- Left Footprints (perpendicularly offset on each of the 4 segments) -->
+            <path d="M 802.2 144.2 L 739.2 224.2
+                     M 745.8 223.2 L 682.8 175.2
+                     M 676.2 176.2 L 412.2 520.2
+                     M 418.8 519.2 L 351.8 466.2" />
+
+            <!-- Right Footprints (perpendicularly offset opposite & staggered halfway) -->
+            <path stroke-dashoffset="11"
+                  d="M 809.8 149.8 L 746.8 229.8
+                     M 740.2 230.8 L 677.2 182.8
+                     M 683.8 181.8 L 419.8 525.8
+                     M 413.2 526.8 L 346.2 473.8" />
           </g>
         </g>
+
 
         <!-- 1. Top-Right (Gandharv) -->
         <a href="Gandharv.html" data-name="Gandharv" aria-label="Gandharv">
