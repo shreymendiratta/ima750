@@ -129,6 +129,30 @@
       background-color: #03522b;
       transform: scale(1.03);
     }
+        /* Floating Home Button */
+    .home-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 900;
+      padding: 8px 16px;
+      background-color: #046937;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 30px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .home-btn:hover {
+      background-color: #03522b;
+      transform: scale(1.03);
+    }
   </style>
 </head>
 <body>
@@ -141,6 +165,7 @@
     <source src="img/mapaudio.m4a" type="audio/mp4">
   </audio>
   <button id="map-audio-toggle" class="audio-btn">Play Sound</button>
+    <a href="index.html" class="home-btn">IMA 750 Home</a>
 
   <div class="page-layout">
     <!-- Left Border Video -->
